@@ -89,6 +89,40 @@ end
 
 
 
+-- Work out a human-friendly display name for an entity
+function morbs.get_entity_display_name(luaentity)
+    if not luaentity then
+        return nil
+    end
+
+    -- Prefer an explicit nametag, then a mob-provided description, then the registered name
+    local name = luaentity.nametag
+    if not name or name == "" then
+        name = luaentity.description
+    end
+    if not name or name == "" then
+        local registered = minetest.registered_entities[luaentity.name]
+        if registered then
+            name = registered.description
+        end
+    end
+    if not name or name == "" then
+        name = luaentity.name
+    end
+    if not name or name == "" then
+        return nil
+    end
+
+    -- Strip a "mod:" prefix and prettify (e.g. "mobs_animal:sheep" -> "Sheep")
+    name = name:gsub("^[%w_]+:", "")
+    name = name:gsub("_", " ")
+    name = name:gsub("(%a)([%w]*)", function(first, rest)
+        return first:upper() .. rest
+    end)
+
+    return name
+end
+
 -- Function to capture an entity
 function morbs.capture_entity(user, object)
     if not object or not user then
@@ -105,9 +139,19 @@ function morbs.capture_entity(user, object)
     -- Serialize the entity's data
     local serialized_data = morbs.serialize_entity(object)
 
+    -- Work out a friendly display name for the captured mob
+    local mob_name = morbs.get_entity_display_name(object:get_luaentity())
+
     -- Create a new ItemStack for the occupied Morb
     local new_stack = ItemStack("morbs:morb_occupied")
-    new_stack:get_meta():set_string("entity", serialized_data)
+    local new_meta = new_stack:get_meta()
+    new_meta:set_string("entity", serialized_data)
+
+    -- Store the name and show it in the item's tooltip/description
+    if mob_name and mob_name ~= "" then
+        new_meta:set_string("mob_name", mob_name)
+        new_meta:set_string("description", mob_name .. " Morb")
+    end
 
     -- Remove the captured entity
     object:remove()
