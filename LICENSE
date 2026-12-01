@@ -1,3 +1,38 @@
+Morbs - capture any entity inside an orb (a "morb") and place it back down again.
+Copyright (C) 2026  James David Clarke <james@jamesdavidclarke.com>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+Licensing overview
+------------------
+
+  * Code (init.lua, src/):
+    GNU General Public License, version 3 or (at your option) any later
+    version (GPL-3.0-or-later). The full text is reproduced below.
+
+  * Assets (everything in textures/ and all other accompanying assets):
+    Copyright (C) 2026  James David Clarke <james@jamesdavidclarke.com>
+    Creative Commons Attribution-ShareAlike 4.0 International
+    (CC BY-SA 4.0). See textures/LICENSE for the full text, which is
+    also reproduced at the end of this file.
+
+  * Documentation (README.md):
+    GNU Free Documentation License, version 1.3 or later
+    (GFDL-1.3-or-later). See the notice in README.md.
+
+=======================================================================
+
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
 
@@ -673,7 +708,12 @@ the library.  If this is what you want to do, use the GNU Lesser General
 Public License instead of this License.  But first, please read
 <https://www.gnu.org/licenses/why-not-lgpl.html>.
 
-For assets declared herein.
+=======================================================================
+
+The following license applies to the assets (everything in textures/
+and all other accompanying assets). The same text is available in
+textures/LICENSE.
+
 Attribution-ShareAlike 4.0 International
 
 =======================================================================
